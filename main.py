@@ -14,11 +14,18 @@ ENTRY = (
     "for the 3 a.m. zoomies."
 )
 
-# Bounty cap is 199 characters; this entry is 153 characters.
-assert len(ENTRY) <= 199, "entry exceeds the 199-character cap"
+ENTRY_CAP = 199
+
+
+def validate_entry(text: str) -> None:
+    """Fail fast if the entry breaks the bounty cap."""
+    if not text.strip():
+        raise SystemExit("entry is empty")
+    assert len(text) <= ENTRY_CAP, "entry exceeds the 199-character cap"
 
 
 def main() -> None:
+    validate_entry(ENTRY)
     os.makedirs("/output", exist_ok=True)
     data = ENTRY.encode("utf-8")
     with open("/output/entry.txt", "wb") as f:
